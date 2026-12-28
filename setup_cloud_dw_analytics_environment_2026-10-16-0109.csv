@@ -1,0 +1,22 @@
+COLUMN_NAME,TYPE,NULLABLE,EXPRESSION,FILENAMES,ORDER_ID
+age,"NUMBER(38, 0)",TRUE,"$1:age::NUMBER(38, 0)",processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,0
+job,TEXT,TRUE,$1:job::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,1
+marital,TEXT,TRUE,$1:marital::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,2
+education,TEXT,TRUE,$1:education::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,3
+default,TEXT,TRUE,$1:default::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,4
+housing,TEXT,TRUE,$1:housing::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,5
+loan,TEXT,TRUE,$1:loan::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,6
+contact,TEXT,TRUE,$1:contact::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,7
+month,TEXT,TRUE,$1:month::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,8
+day_of_week,TEXT,TRUE,$1:day_of_week::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,9
+duration,"NUMBER(38, 0)",TRUE,"$1:duration::NUMBER(38, 0)",processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,10
+campaign,"NUMBER(38, 0)",TRUE,"$1:campaign::NUMBER(38, 0)",processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,11
+pdays,"NUMBER(38, 0)",TRUE,"$1:pdays::NUMBER(38, 0)",processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,12
+previous,"NUMBER(38, 0)",TRUE,"$1:previous::NUMBER(38, 0)",processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,13
+poutcome,TEXT,TRUE,$1:poutcome::TEXT,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,14
+emp_var_rate,REAL,TRUE,$1:emp_var_rate::REAL,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,15
+cons_price_idx,REAL,TRUE,$1:cons_price_idx::REAL,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,16
+cons_conf_idx,REAL,TRUE,$1:cons_conf_idx::REAL,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,17
+euribor3m,REAL,TRUE,$1:euribor3m::REAL,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,18
+nr_employed,REAL,TRUE,$1:nr_employed::REAL,processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,19
+y,"NUMBER(38, 0)",TRUE,"$1:y::NUMBER(38, 0)",processed-data/part-00000-8a6b4f5b-2690-42af-aaa1-4354246883e9-c000.snappy.parquet,20

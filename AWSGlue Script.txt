@@ -1,0 +1,132 @@
+import sys
+import boto3
+
+from awsglue.utils import getResolvedOptions
+from pyspark.context import SparkContext
+from awsglue.context import GlueContext
+from awsglue.job import Job
+from pyspark.sql.functions import col, trim
+from pyspark.sql.types import StringType
+
+# 1. Initialize Glue Job
+args = getResolvedOptions(sys.argv, ["JOB_NAME"])
+
+sc = SparkContext.getOrCreate()
+glueContext = GlueContext(sc)
+spark = glueContext.spark_session
+
+job = Job(glueContext)
+job.init(args["JOB_NAME"], args)
+
+# 2. S3 configuration
+bucket_name = "prachi-cloud-data-warehouse-2026"
+input_prefix = "raw-data/"
+output_path = (
+    "s3://prachi-cloud-data-warehouse-2026/processed-data/"
+)
+
+# 3. Find CSV files in S3
+s3 = boto3.client("s3")
+
+response = s3.list_objects_v2(
+    Bucket=bucket_name,
+    Prefix=input_prefix
+)
+
+csv_files = [
+    item["Key"]
+    for item in response.get("Contents", [])
+    if item["Key"].lower().endswith(".csv")
+]
+
+if not csv_files:
+    raise Exception(
+        "No CSV file found in S3 raw-data folder. "
+        "Check the bucket and exact file location."
+    )
+
+# 4. Select the first CSV file
+file_key = csv_files[0]
+input_path = "s3://" + bucket_name + "/" + file_key
+
+print("Selected CSV file:", input_path)
+
+# 5. Detect CSV delimiter
+obj = s3.get_object(
+    Bucket=bucket_name,
+    Key=file_key,
+    Range="bytes=0-4095"
+)
+
+sample = obj["Body"].read().decode(
+    "utf-8-sig", errors="replace"
+)
+
+first_line = next(
+    (line for line in sample.splitlines() if line.strip()),
+    ""
+)
+
+if not first_line:
+    raise Exception("The selected CSV file is empty.")
+
+if first_line.count(";") > first_line.count(","):
+    delimiter = ";"
+else:
+    delimiter = ","
+
+print("Detected delimiter:", repr(delimiter))
+print("CSV header:", first_line)
+
+# 6. Read CSV
+df = (
+    spark.read
+    .format("csv")
+    .option("header", "true")
+    .option("inferSchema", "true")
+    .option("sep", delimiter)
+    .option("mode", "PERMISSIVE")
+    .load(input_path)
+)
+
+# 7. Validate schema
+if len(df.columns) == 0:
+    raise Exception(
+        "CSV has no readable columns. Check the header row "
+        "and ensure the file is a valid CSV."
+    )
+
+print("Columns found:", df.columns)
+df.show(5, truncate=False)
+
+# 8. Remove empty rows and duplicates
+df = df.dropna(how="all")
+df = df.dropDuplicates()
+
+# 9. Trim spaces from string columns
+cleaned_columns = [
+    trim(col(field.name)).alias(field.name)
+    if isinstance(field.dataType, StringType)
+    else col(field.name)
+    for field in df.schema.fields
+]
+
+df = df.select(*cleaned_columns)
+
+# 10. Validate again before saving
+if len(df.columns) == 0:
+    raise Exception("No columns available to save.")
+
+print("Cleaned data:")
+df.show(10, truncate=False)
+
+print("Total rows:", df.count())
+print("Total columns:", len(df.columns))
+
+# 11. Save processed data to S3
+df.write.mode("overwrite").parquet(output_path)
+
+print("SUCCESS: Processed data saved to:", output_path)
+
+# 12. Complete job
+job.commit()
